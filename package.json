@@ -1,0 +1,26 @@
+{
+  "name": "wordlens-read",
+  "version": "1.0.0",
+  "description": "Web makale, haber ve dokümantasyon okurken Alt+Hover ile sıfır DOM değişikliğiyle çalışan çok dilli bağlamsal sözlük eklentisi (Chrome & Firefox MV3)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:chrome": "node scripts/build.mjs chrome",
+    "build:firefox": "node scripts/build.mjs firefox",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "verify": "npm run typecheck && npm run test && npm run build && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.1",
+    "@types/chrome": "^0.0.312",
+    "@types/node": "^22.13.10",
+    "esbuild": "^0.25.2",
+    "jsdom": "^26.0.0",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.9"
+  }
+}

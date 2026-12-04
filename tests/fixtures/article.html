@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>WordLens Read — Multilingual Article Test Fixture</title>
+    <style>
+      body {
+        font-family: Georgia, serif;
+        max-width: 720px;
+        margin: 48px auto;
+        padding: 0 24px;
+        line-height: 1.8;
+        font-size: 20px;
+        color: #1e293b;
+        background: #ffffff;
+      }
+      section {
+        margin-bottom: 28px;
+      }
+      pre {
+        background: #f1f5f9;
+        padding: 12px;
+        border-radius: 8px;
+        font-size: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section>
+        <h1>Global Dispatch</h1>
+        <p id="en-article">Police charged him with fraud after the investigation.</p>
+        <p id="en-tech">She charged the laptop battery before the flight.</p>
+      </section>
+
+      <section>
+        <h2>Wirtschaft &amp; Technik</h2>
+        <p id="de-article">Die nachhaltige Entwicklung erfordert neue Konzepte für die Zukunft.</p>
+      </section>
+
+      <section>
+        <h2>Türkçe Haber</h2>
+        <p id="tr-article">Yeni araştırma sonuçları bugün kamuoyuyla paylaşıldı ve büyük ilgi gördü.</p>
+      </section>
+
+      <section>
+        <pre><code id="code-block">const charged = true;</code></pre>
+      </section>
+    </main>
+
+    <script src="../../dist/harness/harness.js"></script>
+  </body>
+</html>

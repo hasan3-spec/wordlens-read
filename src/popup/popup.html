@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WordLens Read</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">W</div>
+          <div>
+            <h1 class="brand-title">WordLens Read</h1>
+            <p class="brand-subtitle">Alt + Hover Bağlamsal Sözlük</p>
+          </div>
+        </div>
+        <span id="statusPill" class="pill pill-on">Aktif</span>
+      </header>
+
+      <main class="content">
+        <section class="card">
+          <div class="row-toggle">
+            <div>
+              <div class="label">Eklenti Aktif</div>
+              <div class="hint">Normal gezintide pasif kalır, sadece tuşa basılıyken çalışır.</div>
+            </div>
+            <label class="switch">
+              <input id="enabledInput" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="field">
+            <label class="label" for="triggerKeySelect">Tetikleme Tuşu</label>
+            <select id="triggerKeySelect" class="input">
+              <option value="Alt">Alt (Varsayılan)</option>
+              <option value="Shift">Shift</option>
+            </select>
+          </div>
+
+          <div class="row-toggle">
+            <div>
+              <div class="label">Türkçe Metinleri Otomatik Atla</div>
+              <div class="hint">Türkçe sayfalarda gereksiz API isteğini önler.</div>
+            </div>
+            <label class="switch">
+              <input id="skipTurkishInput" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="row-toggle">
+            <div>
+              <div class="label">Demo Modu</div>
+              <div class="hint">API anahtarı olmadan yerel çok dilli sözlükle dene.</div>
+            </div>
+            <label class="switch">
+              <input id="mockModeInput" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div id="providerFields" class="provider-fields">
+            <div class="field">
+              <label class="label" for="providerSelect">AI Sağlayıcı</label>
+              <select id="providerSelect" class="input">
+                <option value="groq">Groq — llama-3.1-8b-instant (Ücretsiz, ~150 ms)</option>
+                <option value="gemini">Gemini — gemini-flash-lite-latest (Ücretsiz)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="label" for="apiKeyInput" id="apiKeyLabel">Groq API Anahtarı</label>
+              <div class="key-row">
+                <input
+                  id="apiKeyInput"
+                  class="input"
+                  type="password"
+                  placeholder="gsk_..."
+                  autocomplete="off"
+                />
+                <button id="toggleKeyBtn" class="btn-ghost" type="button">Göster</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="modelInput">Model</label>
+              <input
+                id="modelInput"
+                class="input"
+                type="text"
+                placeholder="llama-3.1-8b-instant"
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="testBtn" class="btn-primary" type="button">Bağlantıyı Test Et</button>
+            <button id="clearCacheBtn" class="btn-secondary" type="button">Önbelleği Temizle</button>
+          </div>
+
+          <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
